@@ -1,27 +1,29 @@
 # RouteLens Demo
 
-RouteLens is a polished static demo for the route inspection problem in municipal waste collection.
+Focused static demo for one route inspection use case in municipal waste collection.
 
-It shows:
+## What this demo shows
 
-- a route map for garbage trucks
-- mandatory checkpoints and missed service points
-- route deviation and blocked segments
-- a clean dashboard that looks like a ready application instead of a wireframe
+- one planned route
+- one actual driven route
+- one blocked segment
+- one legal detour
+- one missed mandatory alley pickup
 
-## Why this repo is easy to host on Vercel
+The point of the demo is simple: plain GPS replay looks almost normal, but checkpoint-aware route inspection proves that one required service point was never covered.
 
-- No framework lock-in
-- No build step
-- No server runtime
-- No environment variables
-- Static assets only
+## Why this is easy to host on Vercel
 
-Push the repo to GitHub and import it into Vercel. It will deploy as a static site without extra configuration.
+- static files only
+- no build step
+- no server runtime
+- no environment variables
+
+Push the repo to GitHub and import it into Vercel. It will deploy as a static site without extra setup.
 
 ## Local preview
 
-Any static file server works. For example:
+Use any static file server:
 
 ```bash
 python3 -m http.server 4173
@@ -31,17 +33,7 @@ Then open `http://localhost:4173`.
 
 ## Files
 
-- `index.html` - application shell
-- `styles.css` - visual system and responsive layout
-- `app.js` - route data and interactive dashboard logic
+- `index.html` - focused single-page layout
+- `styles.css` - polished UI and map styling
+- `app.js` - use case data, map rendering, and mode switching
 - `vercel.json` - minimal Vercel config
-
-## Demo intent
-
-The default selected route is intentionally problematic:
-
-- one blocked street
-- one missed mandatory checkpoint
-- visible deviation from the planned route
-
-This makes the use case immediately clear in a product demo, investor walkthrough, or internal stakeholder review.
