@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RouteLens | Route Inspection for Municipal Fleets</title>
+    <meta
+      name="description"
+      content="Polished route inspection demo for waste collection fleets. Explore mandatory checkpoints, route deviations, and service risks."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="background-glow background-glow-left"></div>
+    <div class="background-glow background-glow-right"></div>
+
+    <main class="app-shell">
+      <section class="hero-panel card">
+        <div class="hero-copy">
+          <div class="eyebrow">Ready-to-demo municipal operations console</div>
+          <h1>Route inspection for garbage truck fleets</h1>
+          <p>
+            A clean demo of the route inspection problem: required checkpoints,
+            skipped streets, blocked segments, and how dispatch can understand
+            the route in a few seconds.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <div class="hero-badge">Vercel-ready static app</div>
+          <div class="hero-badge hero-badge-strong">No build step</div>
+        </div>
+      </section>
+
+      <section id="metrics" class="metrics-grid"></section>
+
+      <section class="dashboard-grid">
+        <div class="main-column">
+          <section class="card map-panel">
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow">Inspection map</div>
+                <h2 id="route-title">Route</h2>
+              </div>
+
+              <div class="mode-switch" id="mode-switch"></div>
+            </div>
+
+            <div class="map-meta" id="map-meta"></div>
+            <div id="route-summary" class="route-summary"></div>
+            <div id="map-stage" class="map-stage"></div>
+            <div id="legend" class="legend"></div>
+          </section>
+
+          <section class="card timeline-panel">
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow">Route playback</div>
+                <h2>Checkpoint timeline</h2>
+              </div>
+              <button id="autoplay-toggle" class="ghost-button" type="button">
+                Auto-play
+              </button>
+            </div>
+
+            <div class="timeline-controls">
+              <input
+                id="timeline-slider"
+                class="timeline-slider"
+                type="range"
+                min="0"
+                max="0"
+                value="0"
+              />
+              <div id="timeline-captions" class="timeline-captions"></div>
+            </div>
+
+            <div id="timeline-track" class="timeline-track"></div>
+          </section>
+        </div>
+
+        <div class="side-column">
+          <section class="card fleet-panel">
+            <div class="panel-head compact">
+              <div>
+                <div class="eyebrow">Fleet overview</div>
+                <h2>Active routes</h2>
+              </div>
+            </div>
+
+            <div id="fleet-list" class="fleet-list"></div>
+          </section>
+
+          <section class="card checkpoints-panel">
+            <div class="panel-head compact">
+              <div>
+                <div class="eyebrow">Required service points</div>
+                <h2>Mandatory checkpoints</h2>
+              </div>
+            </div>
+
+            <div id="checkpoint-summary" class="checkpoint-summary"></div>
+            <div id="checkpoint-list" class="checkpoint-list"></div>
+          </section>
+
+          <section class="card feed-panel">
+            <div class="panel-head compact">
+              <div>
+                <div class="eyebrow">Inspection feed</div>
+                <h2>Exceptions and notes</h2>
+              </div>
+            </div>
+
+            <div id="event-feed" class="event-feed"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
